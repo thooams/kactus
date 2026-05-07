@@ -1,0 +1,15 @@
+%tr{id: "new-quote-item-row"}
+  %td{colspan: 7}
+    = turbo_frame_tag "new_quote_item" do
+      = simple_form_for [quote, QuoteItem.new], html: { "data-controller" => "quote-totals" } do |f|
+        .flex.items-center.gap-2.flex-wrap
+          = f.input :item_id, label: false, as: :hidden, wrapper: false
+          %input.input.input-sm.input-bordered.w-36{type: "text", placeholder: "Article", name: "item_name"}
+          = f.input :quantity, label: false, wrapper: false, input_html: { class: "input input-sm input-bordered w-20", placeholder: "Qté", "data-quote-totals-target" => "quantity", "data-action" => "input->quote-totals#calculate" }
+          .relative
+            %span.absolute.left-2.top-1\/2.-translate-y-1\/2.text-sm €
+            = f.input :unit_price, label: false, wrapper: false, input_html: { class: "input input-sm input-bordered pl-6 w-28", placeholder: "Prix HT", "data-quote-totals-target" => "unitPrice", "data-action" => "input->quote-totals#calculate" }
+          = f.input :vat_rate, label: false, wrapper: false, as: :select, collection: QuoteItem::VAT_RATES.map { |r| ["#{r == r.to_i ? r.to_i : r}%", r] }, input_html: { class: "select select-sm select-bordered w-24", "data-quote-totals-target" => "vatRate", "data-action" => "change->quote-totals#calculate" }
+          %span.text-sm{"data-quote-totals-target" => "totalHt"} 0,00 €
+          %span.text-sm{"data-quote-totals-target" => "totalTtc"} 0,00 €
+          = f.submit "✓", class: "btn btn-warning btn-sm"

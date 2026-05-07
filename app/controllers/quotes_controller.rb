@@ -1,70 +1,96 @@
 class QuotesController < ApplicationController
-  before_action :set_quote, only: %i[ show edit update destroy ]
+  before_action :set_quote, only: %i[edit update destroy lock edit_name name]
 
-  # GET /quotes or /quotes.json
   def index
-    @quotes = Quote.all
+    @pagy, @quotes = pagy(Quote.recent)
   end
 
-  # GET /quotes/1 or /quotes/1.json
-  def show
-  end
-
-  # GET /quotes/new
   def new
     @quote = Quote.new
   end
 
-  # GET /quotes/1/edit
-  def edit
-  end
-
-  # POST /quotes or /quotes.json
   def create
     @quote = Quote.new(quote_params)
 
-    respond_to do |format|
-      if @quote.save
-        format.html { redirect_to @quote, notice: "Quote was successfully created." }
-        format.json { render :show, status: :created, location: @quote }
-      else
+    if @quote.save
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.prepend("quotes-list", partial: "quotes/quote_row", locals: { quote: @quote }),
+            turbo_stream.replace("modal", "<turbo-frame id=\"modal\"></turbo-frame>")
+          ]
+        end
+        format.html { redirect_to quotes_path }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream { head :unprocessable_entity }
         format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @quote.errors, status: :unprocessable_entity }
       end
     end
   end
 
-  # PATCH/PUT /quotes/1 or /quotes/1.json
+  def edit
+    redirect_to quotes_path if @quote.locked?
+  end
+
   def update
-    respond_to do |format|
-      if @quote.update(quote_params)
-        format.html { redirect_to @quote, notice: "Quote was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @quote }
-      else
+    if @quote.update(quote_params)
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.replace("quote_#{@quote.id}", partial: "quotes/quote_row", locals: { quote: @quote }),
+            turbo_stream.replace("modal", "<turbo-frame id=\"modal\"></turbo-frame>")
+          ]
+        end
+        format.html { redirect_to quotes_path }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream { head :unprocessable_entity }
         format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @quote.errors, status: :unprocessable_entity }
       end
     end
   end
 
-  # DELETE /quotes/1 or /quotes/1.json
   def destroy
     @quote.destroy!
 
     respond_to do |format|
-      format.html { redirect_to quotes_path, notice: "Quote was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.remove("quote_#{@quote.id}"),
+          turbo_stream.replace("modal", "<turbo-frame id=\"modal\"></turbo-frame>")
+        ]
+      end
+      format.html { redirect_to quotes_path }
+    end
+  end
+
+  def edit_name
+    redirect_to quotes_path if @quote.locked?
+  end
+
+  def name; end
+
+  def lock
+    @quote.update!(locked_at: Time.current) unless @quote.locked?
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace("quote_#{@quote.id}", partial: "quotes/quote_row", locals: { quote: @quote })
+      end
+      format.html { redirect_to quotes_path }
     end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_quote
-      @quote = Quote.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def quote_params
-      params.expect(quote: [ :name ])
-    end
+  def set_quote
+    @quote = Quote.find(params.expect(:id))
+  end
+
+  def quote_params
+    params.expect(quote: [ :name ])
+  end
 end

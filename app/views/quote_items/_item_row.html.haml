@@ -1,0 +1,14 @@
+= turbo_frame_tag "quote_item_#{quote_item.id}" do
+  %tr
+    %td= quote_item.item.name
+    %td= quote_item.quantity
+    %td= number_to_currency(quote_item.unit_price, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    %td= "#{quote_item.vat_rate.to_i == quote_item.vat_rate ? quote_item.vat_rate.to_i : quote_item.vat_rate}%"
+    %td= number_to_currency(quote_item.total_ht, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    %td= number_to_currency(quote_item.total_ttc, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    %td.flex.gap-1
+      - unless quote_item.quote.locked?
+        = link_to edit_quote_quote_item_path(quote_item.quote, quote_item), data: { turbo_frame: "quote_item_#{quote_item.id}" }, class: "btn btn-sm btn-ghost text-warning" do
+          %iconify-icon{icon: "mdi:pencil"}
+        = button_to quote_quote_item_path(quote_item.quote, quote_item), method: :delete, data: { turbo_confirm: "Supprimer cet article ?" }, class: "btn btn-sm btn-ghost text-error" do
+          %iconify-icon{icon: "mdi:trash-can"}

@@ -43,13 +43,16 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 # Pagination
-gem 'pagy'
+gem "pagy"
 
 # HTML formatter
-gem 'haml-rails'
+gem "haml-rails"
 
 # Form simplifier
-gem 'simple_form'
+gem "simple_form"
+
+# Accessible combobox with autocomplete + create-new support (ImportMap compatible)
+gem "hotwire_combobox"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -65,16 +68,16 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # Debug formatter
-  gem 'awesome_print'
+  gem "awesome_print"
 
   # N+1 sql query checker
-  gem 'bullet'
+  gem "bullet"
 end
 
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
-  gem 'overcommit'
+  gem "overcommit"
 end
 
 group :test do

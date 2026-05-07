@@ -1,10 +1,9 @@
-- content_for :title, "New quote"
-
-%h1 New quote
-
-= render "form", quote: @quote
-
-%br
-
-%div
-  = link_to "Back to quotes", quotes_path
+= turbo_frame_tag "modal" do
+  .modal.modal-open
+    .modal-box
+      %h2.text-xl.font-bold.mb-4 Nouveau devis
+      = simple_form_for @quote, html: { data: { turbo_frame: "_top" } } do |f|
+        = f.input :name, label: "Nom du devis", input_html: { class: "input input-bordered w-full", autofocus: true }
+        .modal-action
+          = link_to "← Annuler", quotes_path, class: "btn btn-ghost", data: { turbo_frame: "modal", turbo_action: "replace" }
+          = f.submit "Créer le devis", class: "btn btn-warning"

@@ -1,12 +1,34 @@
-- content_for :title, "Editing quote"
+= turbo_frame_tag "modal" do
+  .modal.modal-open
+    .modal-box.w-11-12.max-w-5xl
+      .flex.items-center.justify-between.mb-4
+        %h2.text-xl.font-bold
+          Devis ##{@quote.id}
+          - if @quote.locked?
+            %span.badge.badge-success.ml-2 Validé
+          - else
+            %span.badge.badge-soft.badge-secondary.ml-2 En cours d'édition
+        .flex.gap-2
+          - if @quote.locked?
+            = link_to "← Quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
+          - else
+            = button_to "Valider le devis", lock_quote_path(@quote), method: :patch, class: "btn btn-warning btn-sm"
+            = link_to "← Enregistrer et quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
 
-%h1 Editing quote
+      .overflow-x-auto.mb-4
+        %table.table.w-full
+          %thead
+            %tr.bg-purple-100
+              %th Article
+              %th Qté
+              %th PU HT
+              %th TVA
+              %th Total HT
+              %th Total TTC
+              %th Actions
+          %tbody#quote-items-tbody
+            = render @quote.quote_items, partial: "quote_items/item_row"
+            - unless @quote.locked?
+              = render partial: "quote_items/new_item_row", locals: { quote: @quote }
 
-= render "form", quote: @quote
-
-%br
-
-%div
-  = link_to "Show this quote", @quote
-  |
-  = link_to "Back to quotes", quotes_path
+      = render partial: "quotes/summary", locals: { quote: @quote }

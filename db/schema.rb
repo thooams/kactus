@@ -10,10 +10,33 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_07_105928) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_07_120604) do
+  create_table "items", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_items_on_name", unique: true
+  end
+
+  create_table "quote_items", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "item_id", null: false
+    t.integer "quantity", null: false
+    t.integer "quote_id", null: false
+    t.decimal "unit_price", precision: 10, scale: 2, null: false
+    t.datetime "updated_at", null: false
+    t.decimal "vat_rate", precision: 4, scale: 1, null: false
+    t.index ["item_id"], name: "index_quote_items_on_item_id"
+    t.index ["quote_id"], name: "index_quote_items_on_quote_id"
+  end
+
   create_table "quotes", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.datetime "locked_at"
     t.string "name"
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "quote_items", "items"
+  add_foreign_key "quote_items", "quotes"
 end

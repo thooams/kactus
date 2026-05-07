@@ -140,6 +140,11 @@ GEM
       activesupport (>= 5.1)
       haml (>= 4.0.6)
       railties (>= 5.1)
+    hotwire_combobox (0.4.1)
+      platform_agent (>= 1.0.1)
+      rails (>= 7.0.7.2)
+      stimulus-rails (>= 1.2)
+      turbo-rails (>= 1.2)
     i18n (1.14.8)
       concurrent-ruby (~> 1.0)
     image_processing (1.14.0)
@@ -234,6 +239,9 @@ GEM
     parser (3.3.11.1)
       ast (~> 2.4.1)
       racc
+    platform_agent (1.0.1)
+      activesupport (>= 5.2.0)
+      useragent (~> 0.16.3)
     pp (0.6.3)
       prettyprint
     prettyprint (0.2.0)
@@ -437,6 +445,7 @@ DEPENDENCIES
   capybara
   debug
   haml-rails
+  hotwire_combobox
   image_processing (~> 1.2)
   importmap-rails
   jbuilder

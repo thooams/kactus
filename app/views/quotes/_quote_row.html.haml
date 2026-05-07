@@ -1,0 +1,21 @@
+%tr{id: "quote_#{quote.id}"}
+  %td.font-mono.text-sm
+    = "Devis ##{quote.id}"
+  %td
+    = turbo_frame_tag "quote_name_#{quote.id}" do
+      - if quote.locked?
+        %span.font-medium= quote.name
+      - else
+        = link_to edit_name_quote_path(quote), class: "font-medium hover:underline cursor-pointer", data: { turbo_frame: "quote_name_#{quote.id}" } do
+          = quote.name
+  %td
+    - if quote.locked?
+      %span.badge.badge-success Validé
+    - else
+      %span.badge.badge-soft.badge-secondary En cours d'édition
+  %td.flex.gap-1
+    - unless quote.locked?
+      = link_to edit_quote_path(quote), data: { turbo_frame: "modal" }, class: "btn btn-sm btn-outline text-warning" do
+        %iconify-icon{icon: "mdi:pencil"}
+    = button_to quote_path(quote), method: :delete, form: { data: { turbo_confirm: "Supprimer « #{quote.name} » ?" } }, class: "btn btn-sm btn-outline text-error" do
+      %iconify-icon{icon: "mdi:trash-can"}

@@ -1,0 +1,92 @@
+class QuoteItemsController < ApplicationController
+  before_action :set_quote
+  before_action :check_not_locked, only: %i[create update destroy]
+
+  def create
+    @quote_item = @quote.quote_items.build(quote_item_params)
+
+    if @quote_item.save
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.append("quote-items-tbody", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
+            turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote }),
+            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
+          ]
+        end
+        format.html { redirect_to edit_quote_path(@quote) }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote, quote_item: @quote_item }), status: :unprocessable_entity
+        end
+        format.html { redirect_to edit_quote_path(@quote) }
+      end
+    end
+  end
+
+  def edit
+    @quote_item = @quote.quote_items.find(params.expect(:id))
+    render partial: "quote_items/form_row", locals: { quote_item: @quote_item }
+  end
+
+  def update
+    @quote_item = @quote.quote_items.find(params.expect(:id))
+
+    if @quote_item.update(quote_item_params)
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.replace("quote_item_#{@quote_item.id}", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
+            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
+          ]
+        end
+        format.html { redirect_to edit_quote_path(@quote) }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace("quote_item_#{@quote_item.id}", partial: "quote_items/form_row", locals: { quote_item: @quote_item }), status: :unprocessable_entity
+        end
+        format.html { redirect_to edit_quote_path(@quote) }
+      end
+    end
+  end
+
+  def destroy
+    @quote_item = @quote.quote_items.find(params.expect(:id))
+    @quote_item.destroy!
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: [
+          turbo_stream.remove("quote_item_#{@quote_item.id}"),
+          turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
+        ]
+      end
+      format.html { redirect_to edit_quote_path(@quote) }
+    end
+  end
+
+  private
+
+  def set_quote
+    @quote = Quote.find(params.expect(:quote_id))
+  end
+
+  def check_not_locked
+    if @quote.locked?
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace("modal", "<turbo-frame id=\"modal\"></turbo-frame>"), status: :unprocessable_entity
+        end
+        format.html { redirect_to quote_path(@quote), alert: "Devis validé" }
+      end
+    end
+  end
+
+  def quote_item_params
+    params.expect(quote_item: [ :item_id, :quantity, :unit_price, :vat_rate ])
+  end
+end

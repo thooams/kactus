@@ -1,0 +1,26 @@
+= turbo_frame_tag "quote_item_#{quote_item.id}" do
+  %tr{"data-controller" => "quote-totals"}
+    %td
+      = simple_form_for [quote_item.quote, quote_item] do |f|
+        = f.input :item_id, label: false, as: :hidden, wrapper: false
+        .flex.items-center.gap-1
+          %input.input.input-sm.input-bordered.w-36{type: "text", placeholder: "Article", value: quote_item.item&.name}
+    %td
+      = simple_form_for [quote_item.quote, quote_item] do |f|
+        = f.input :quantity, label: false, wrapper: false, input_html: { class: "input input-sm input-bordered w-20", "data-quote-totals-target" => "quantity", "data-action" => "input->quote-totals#calculate" }
+    %td
+      .relative
+        %span.absolute.left-2.top-1\/2.-translate-y-1\/2.text-sm €
+        %input.input.input-sm.input-bordered.pl-6.w-28{"data-quote-totals-target" => "unitPrice", "data-action" => "input->quote-totals#calculate", type: "number", step: "0.01", value: quote_item.unit_price, name: "quote_item[unit_price]"}
+    %td
+      %select.select.select-sm.select-bordered.w-24{"data-quote-totals-target" => "vatRate", "data-action" => "change->quote-totals#calculate", name: "quote_item[vat_rate]"}
+        - QuoteItem::VAT_RATES.each do |rate|
+          %option{value: rate, selected: rate == quote_item.vat_rate}= "#{rate == rate.to_i ? rate.to_i : rate}%"
+    %td
+      %span{"data-quote-totals-target" => "totalHt"}
+        = number_to_currency(quote_item.total_ht, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    %td
+      %span{"data-quote-totals-target" => "totalTtc"}
+        = number_to_currency(quote_item.total_ttc, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    %td
+      = button_to "✓", quote_quote_item_path(quote_item.quote, quote_item), method: :patch, class: "btn btn-warning btn-sm"

@@ -1,22 +1,23 @@
-%p{style: "color: green"}= notice
+%h1.text-2xl.font-bold.mb-6 Devis
 
-- content_for :title, "Quotes"
+.overflow-x-auto
+  %table.table.w-full
+    %thead
+      %tr.bg-purple-100
+        %th Devis #
+        %th Nom
+        %th Statut
+        %th 
+    %tbody#quotes-list
+      - if @quotes.empty?
+        %tr
+          %td{colspan: 4, class: "text-center text-base-content/50 py-8"}
+            Aucun devis pour le moment.
+      - else
+        = render partial: "quotes/quote_row", collection: @quotes, as: :quote
 
-%h1= t('interface.quotes')
+- if @pagy.next
+  .flex.justify-center.mt-6
+    = @pagy.series_nav
 
-%table.table
-  %thead
-    %tr
-      %th= t('activerecord.attributes.quote.name')
-      %th
-      %th
-      %th
-  %tbody
-    - @quotes.each do |quote|
-      %tr
-        %td= quote.name
-        %td= link_to t('interface.show'), quote
-        %td= link_to t('interface.edit'), edit_quote_path(quote)
-        %td= link_to t('interface.destroy'), quote, method: :delete, data: { confirm: 'Are you sure?' }
-
-= link_to t('interface.new'), new_quote_path
+= turbo_frame_tag "modal"

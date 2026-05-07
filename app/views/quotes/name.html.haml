@@ -1,0 +1,3 @@
+= turbo_frame_tag "quote_name_#{@quote.id}" do
+  = link_to edit_name_quote_path(@quote), class: "font-medium hover:underline cursor-pointer", data: { turbo_frame: "quote_name_#{@quote.id}" } do
+    = @quote.name

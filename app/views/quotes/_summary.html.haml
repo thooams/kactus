@@ -1,0 +1,12 @@
+.card.bg-base-100.shadow-sm.w-80.ml-auto{id: "quote-#{quote.id}-summary"}
+  .card-body.p-4
+    .flex.justify-between.py-1
+      %span Total HT
+      %span= number_to_currency(quote.total_ht, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    .flex.justify-between.py-1{"class" => "text-base-content/60"}
+      %span Total TVA
+      %span= number_to_currency(quote.total_tva, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
+    .divider.my-1
+    .flex.justify-between.py-1.font-bold.text-lg
+      %span Total TTC
+      %span= number_to_currency(quote.total_ttc, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
