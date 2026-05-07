@@ -13,6 +13,12 @@
       %span.badge.badge-success Validé
     - else
       %span.badge.badge-soft.badge-secondary En cours d'édition
+  %td= quote.created_at.strftime("%d/%m/%Y")
+  %td
+    - if quote.locked?
+      = quote.locked_at.strftime("%d/%m/%Y")
+    - else
+      %span{ class: "text-base-content/40"} -
   %td.flex.gap-1
     - if quote.locked?
       = link_to edit_quote_path(quote), data: { turbo_frame: "modal" }, class: "btn btn-sm btn-outline text-success" do

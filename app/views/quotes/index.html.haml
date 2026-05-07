@@ -7,17 +7,18 @@
         %th Devis #
         %th Nom
         %th Statut
-        %th 
+        %th Date de création
+        %th Date de validation
+        %th
     %tbody#quotes-list
       - if @quotes.empty?
         %tr
-          %td{colspan: 4, class: "text-center text-base-content/50 py-8"}
+          %td{colspan: 6, class: "text-center text-base-content/50 py-8"}
             Aucun devis pour le moment.
       - else
         = render partial: "quotes/quote_row", collection: @quotes, as: :quote
 
-- if @pagy.next
-  .flex.justify-center.mt-6
-    = @pagy.series_nav
+.flex.justify-center.mt-6
+  = @pagy.series_nav.html_safe
 
 = turbo_frame_tag "modal"

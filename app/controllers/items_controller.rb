@@ -1,11 +1,13 @@
 class ItemsController < ApplicationController
   def index
     q = params[:q].to_s.strip
+
     @items = if q.present?
-               Item.where("LOWER(name) LIKE ?", "%#{q.downcase}%").limit(20)
+      Item.where("LOWER(name) LIKE ?", "%#{q.downcase}%").last(20)
     else
-               Item.limit(20)
+      Item.last(20)
     end
+
     @query = q
   end
 

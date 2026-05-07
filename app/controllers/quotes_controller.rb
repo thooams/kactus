@@ -2,7 +2,7 @@ class QuotesController < ApplicationController
   before_action :set_quote, only: %i[edit update destroy lock edit_name name]
 
   def index
-    @pagy, @quotes = pagy(Quote.recent)
+    @pagy, @quotes = pagy(Quote.recent, limit: 10)
   end
 
   def new
