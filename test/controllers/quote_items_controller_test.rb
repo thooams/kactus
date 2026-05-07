@@ -27,9 +27,9 @@ class QuoteItemsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
-  test "edit returns turbo frame with form" do
+  test "edit returns turbo stream with form row" do
     quote_item = QuoteItem.create!(quote: @quote, item: @item, quantity: 1, unit_price: 50.0, vat_rate: 10.0)
-    get edit_quote_quote_item_url(@quote, quote_item), headers: { "Turbo-Frame" => "quote_item_#{quote_item.id}" }
+    get edit_quote_quote_item_url(@quote, quote_item), headers: { "Accept" => "text/vnd.turbo-stream.html" }
     assert_response :success
   end
 

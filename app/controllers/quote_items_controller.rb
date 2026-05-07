@@ -5,6 +5,12 @@ class QuoteItemsController < ApplicationController
   def create
     @quote_item = @quote.quote_items.build(quote_item_params)
 
+    item_name = params[:item_name].to_s.strip
+    if item_name.present?
+      item = Item.find_by("LOWER(name) = ?", item_name.downcase) || Item.create(name: item_name)
+      @quote_item.item = item
+    end
+
     if @quote_item.save
       respond_to do |format|
         format.turbo_stream do
@@ -28,7 +34,16 @@ class QuoteItemsController < ApplicationController
 
   def edit
     @quote_item = @quote.quote_items.find(params.expect(:id))
-    render partial: "quote_items/form_row", locals: { quote_item: @quote_item }
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "quote_item_#{@quote_item.id}",
+          partial: "quote_items/form_row",
+          locals: { quote_item: @quote_item }
+        )
+      end
+      format.html { redirect_to edit_quote_path(@quote) }
+    end
   end
 
   def update

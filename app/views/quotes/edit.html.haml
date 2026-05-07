@@ -12,7 +12,6 @@
           - if @quote.locked?
             = link_to "← Quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
           - else
-            = button_to "Valider le devis", lock_quote_path(@quote), method: :patch, class: "btn btn-warning btn-sm"
             = link_to "← Enregistrer et quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
 
       .overflow-x-auto.mb-4
@@ -27,8 +26,11 @@
               %th Total TTC
               %th Actions
           %tbody#quote-items-tbody
-            = render @quote.quote_items, partial: "quote_items/item_row"
+            = render partial: "quote_items/item_row", collection: @quote.quote_items, as: :quote_item
             - unless @quote.locked?
               = render partial: "quote_items/new_item_row", locals: { quote: @quote }
 
       = render partial: "quotes/summary", locals: { quote: @quote }
+
+      - unless @quote.locked?
+        = button_to "Valider le devis", lock_quote_path(@quote), method: :patch, class: "btn btn-warning btn-sm ml-auto w-80"
