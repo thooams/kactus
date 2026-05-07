@@ -47,25 +47,18 @@ This starts both the Puma web server and the Tailwind CSS watcher via Foreman. T
 
 
 ### Tests
-  ┌────────────────────────────────────────────┬───────┐
-  │                    File                    │ Tests │
-  ├────────────────────────────────────────────┼───────┤
-  │ controllers/items_controller_test.rb       │ 6     │
-  ├────────────────────────────────────────────┼───────┤
-  │ controllers/quote_items_controller_test.rb │ 6     │
-  ├────────────────────────────────────────────┼───────┤
-  │ controllers/quotes_controller_test.rb      │ 15    │
-  ├────────────────────────────────────────────┼───────┤
-  │ models/item_test.rb                        │ 3     │
-  ├────────────────────────────────────────────┼───────┤
-  │ models/quote_item_test.rb                  │ 12    │
-  ├────────────────────────────────────────────┼───────┤
-  │ models/quote_test.rb                       │ 8     │
-  ├────────────────────────────────────────────┼───────┤
-  │ Total                                      │ 50    │
-  └────────────────────────────────────────────┴───────┘
 
-  3 models, 3 controllers. 50 runs, 0 failures.
+| File | Tests |
+|---|---|
+| `controllers/items_controller_test.rb` | 6 |
+| `controllers/quote_items_controller_test.rb` | 6 |
+| `controllers/quotes_controller_test.rb` | 15 |
+| `models/item_test.rb` | 3 |
+| `models/quote_item_test.rb` | 12 |
+| `models/quote_test.rb` | 8 |
+| **Total** | **50** |
+
+3 models, 3 controllers. 50 runs, 0 failures.
 
 ## Personal Notes
 
