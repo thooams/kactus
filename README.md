@@ -89,6 +89,7 @@ rails new -c tailwind
 - **DaisyUI** keeps CSS readable and avoids reinventing components.
 - No CSS or JS build step: modern JS via importmap, CSS via Tailwind with nested CSS support is sufficient.
 - Removed "Save and close" in favor of "Close" since all added items are persisted immediately.
+- Combobox with search for item name to reuse existing item 
 
 ### CI Gates
 
@@ -108,3 +109,11 @@ rails new -c tailwind
 - Authentication support
 - Caching could be introduced later with Solid Cache.
 - VAT can be created inline when adding a quote item.
+- Role support
+- Quotes search
+- Quotes filter
+- OCR via quotes upload by the customer to create a quote
+- Quote contact with location, name, event date, ...
+- Download quote
+- Sending quote to customer via users list
+- Tags system for quotes
