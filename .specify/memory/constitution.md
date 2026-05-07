@@ -35,13 +35,16 @@ All infrastructure MUST be database-backed via the Solid stack. No external serv
 - WebSockets MUST use Solid Cable (not Anycable or external brokers)
 - No external queues, pub/sub systems, or in-memory stores
 
-### III. SQLite Everywhere
+### III. SQLite Everywhere + Database Portability
 
 SQLite is the database in all environments: development, test, and production.
 
 - No PostgreSQL- or MySQL-specific SQL, migrations, or extensions
 - Schema MUST remain SQLite-compatible at all times
 - No external database services in any environment
+- Indexes MUST be added via Rails migrations when queries filter, sort, or join on a column
+- No database-level locks, triggers, stored procedures, or constraints beyond NOT NULL and foreign keys
+- All business logic and validations MUST live in models — the DB layer MUST remain swappable
 
 ### IV. Hotwire-First Frontend (No Node Bundler)
 
@@ -131,4 +134,4 @@ This constitution supersedes all other practices and guidelines in this reposito
   - PATCH: clarification, wording, or formatting only
 - All PRs must verify compliance with Principle V before merge
 
-**Version**: 1.0.0 | **Ratified**: 2026-05-07 | **Last Amended**: 2026-05-07
+**Version**: 1.1.0 | **Ratified**: 2026-05-07 | **Last Amended**: 2026-05-07
