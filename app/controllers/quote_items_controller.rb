@@ -6,11 +6,10 @@ class QuoteItemsController < ApplicationController
     @quote_item = @quote.quote_items.find(params.expect(:id))
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          "quote_item_#{@quote_item.id}",
-          partial: "quote_items/item_row",
-          locals: { quote_item: @quote_item }
-        )
+        render turbo_stream: [
+          turbo_stream.replace("quote_item_#{@quote_item.id}", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
+          turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: false })
+        ]
       end
       format.html { redirect_to edit_quote_path(@quote) }
     end
@@ -19,11 +18,10 @@ class QuoteItemsController < ApplicationController
   def cancel_new
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          "new-quote-item-row",
-          partial: "quote_items/new_item_row",
-          locals: { quote: @quote }
-        )
+        render turbo_stream: [
+          turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote }),
+          turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: false })
+        ]
       end
       format.html { redirect_to edit_quote_path(@quote) }
     end
@@ -32,11 +30,10 @@ class QuoteItemsController < ApplicationController
   def new
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          "new-quote-item-row",
-          partial: "quote_items/new_item_form_row",
-          locals: { quote: @quote }
-        )
+        render turbo_stream: [
+          turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_form_row", locals: { quote: @quote }),
+          turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: true })
+        ]
       end
       format.html { redirect_to edit_quote_path(@quote) }
     end
@@ -57,7 +54,8 @@ class QuoteItemsController < ApplicationController
           render turbo_stream: [
             turbo_stream.before("new-quote-item-row", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
             turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote }),
-            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
+            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload }),
+            turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: false })
           ]
         end
         format.html { redirect_to edit_quote_path(@quote) }
@@ -76,11 +74,10 @@ class QuoteItemsController < ApplicationController
     @quote_item = @quote.quote_items.find(params.expect(:id))
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace(
-          "quote_item_#{@quote_item.id}",
-          partial: "quote_items/form_row",
-          locals: { quote_item: @quote_item }
-        )
+        render turbo_stream: [
+          turbo_stream.replace("quote_item_#{@quote_item.id}", partial: "quote_items/form_row", locals: { quote_item: @quote_item }),
+          turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: true })
+        ]
       end
       format.html { redirect_to edit_quote_path(@quote) }
     end
@@ -94,7 +91,8 @@ class QuoteItemsController < ApplicationController
         format.turbo_stream do
           render turbo_stream: [
             turbo_stream.replace("quote_item_#{@quote_item.id}", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
-            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
+            turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload }),
+            turbo_stream.replace("lock-quote-btn", partial: "quotes/lock_button", locals: { quote: @quote, disabled: false })
           ]
         end
         format.html { redirect_to edit_quote_path(@quote) }

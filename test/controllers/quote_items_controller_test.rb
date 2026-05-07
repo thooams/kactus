@@ -14,7 +14,7 @@ class QuoteItemsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_response :success
     assert_equal "text/vnd.turbo-stream.html", response.media_type
-    assert_match /quote-items-tbody/, response.body
+    assert_match /new-quote-item-row/, response.body
     assert_match /quote-#{@quote.id}-summary/, response.body
   end
 
