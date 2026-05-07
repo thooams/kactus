@@ -54,6 +54,14 @@ UI behavior MUST be implemented via Hotwire before any custom JavaScript is cons
 - Stimulus MUST be used for JS interactivity; no frontend framework (React, Vue, etc.)
 - JavaScript dependencies MUST be managed via importmap only — no npm, yarn, webpack, or vite
 - Views MUST use HAML; forms MUST use Simple Form; pagination MUST use Pagy
+- **DaisyUI MUST be used for all UI components** — raw Tailwind utility classes are only permitted when no daisyUI equivalent exists; never reinvent what daisyUI provides
+- Minimal JavaScript: Prefer Turbo over Stimulus
+- **Composition**: Small, focused controllers
+- **Data Attributes**: Stimulus targets via data attributes
+- **Form Submission**: Fetch with CSRF tokens
+- **Page Updates**: Turbo Streams or full refresh via `Turbo.visit()`
+- **HTML Generation**: **ALWAYS use Rails partials** instead of creating HTML in JavaScript
+
 
 ### V. CI Gates (NON-NEGOTIABLE)
 
@@ -77,6 +85,16 @@ Gates (in order):
 - **Template engine**: HAML via haml-rails
 - **Deployment**: Kamal (Docker); health check endpoint at `/up`
 - **No Node.js runtime** in any environment
+
+
+## Frontend Stack
+
+- **CSS**: Tailwind CSS 4.2 with watch mode — utility classes only as last resort
+- **UI Components**: daisyUI 5 — MUST be the first choice for any UI element (buttons, forms, modals, alerts, badges, etc.)
+- **JavaScript**: ImportMap ESM (no Node build step)
+- **Templates**: HAML (preferred over ERB)
+- **Forms**: Simple Form
+- **Icons**: Iconify integration
 
 ## Commands
 
@@ -134,4 +152,4 @@ This constitution supersedes all other practices and guidelines in this reposito
   - PATCH: clarification, wording, or formatting only
 - All PRs must verify compliance with Principle V before merge
 
-**Version**: 1.1.0 | **Ratified**: 2026-05-07 | **Last Amended**: 2026-05-07
+**Version**: 1.2.0 | **Ratified**: 2026-05-07 | **Last Amended**: 2026-05-07
