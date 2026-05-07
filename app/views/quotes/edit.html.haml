@@ -9,7 +9,7 @@
           - else
             %span.badge.badge-soft.badge-secondary.ml-2 En cours d'édition
         .flex.gap-2
-          = link_to "Fermer", quotes_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
+          = link_to "Quitter", quotes_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
 
       .flex-1.overflow-y-auto.px-6.py-4
         .overflow-x-auto.mb-4
@@ -22,7 +22,8 @@
                 %th TVA
                 %th Total HT
                 %th Total TTC
-                %th Actions
+                - unless @quote.locked?
+                  %th Actions
             %tbody#quote-items-tbody
               = render partial: "quote_items/item_row", collection: @quote.quote_items, as: :quote_item
               - unless @quote.locked?

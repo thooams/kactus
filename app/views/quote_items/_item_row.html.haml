@@ -5,8 +5,8 @@
   %td= "#{quote_item.vat_rate.to_i == quote_item.vat_rate ? quote_item.vat_rate.to_i : quote_item.vat_rate}%"
   %td= number_to_currency(quote_item.total_ht, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
   %td= number_to_currency(quote_item.total_ttc, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
-  %td.flex.gap-1
-    - unless quote_item.quote.locked?
+  - unless quote_item.quote.locked?
+    %td.flex.gap-1
       = link_to edit_quote_quote_item_path(quote_item.quote, quote_item), class: "btn btn-sm btn-outline text-warning", data: { controller: "inline-edit", action: "click->inline-edit#fetch" } do
         %iconify-icon{icon: "mdi:pencil"}
       = button_to quote_quote_item_path(quote_item.quote, quote_item), method: :delete, data: { turbo_confirm: "Supprimer cet article ?" }, class: "btn btn-sm btn-outline text-error" do
