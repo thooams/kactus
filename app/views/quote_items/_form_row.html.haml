@@ -9,7 +9,7 @@
     %input.input.input-sm.input-bordered.w-20{"data-quote-totals-target" => "quantity", "data-action" => "input->quote-totals#calculate", type: "number", step: "1", min: "1", name: "quote_item[quantity]", value: quote_item.quantity, form: form_id}
   %td
     .relative
-      %span.absolute.left-2.top-1\/2.-translate-y-1\/2.text-sm €
+      %span.absolute.left-2.text-sm €
       %input.input.input-sm.input-bordered.pl-6.w-28{"data-quote-totals-target" => "unitPrice", "data-action" => "input->quote-totals#calculate", type: "number", step: "0.01", name: "quote_item[unit_price]", value: quote_item.unit_price, form: form_id}
   %td
     %select.select.select-sm.select-bordered.w-24{"data-quote-totals-target" => "vatRate", "data-action" => "change->quote-totals#calculate", name: "quote_item[vat_rate]", form: form_id}
@@ -21,5 +21,7 @@
   %td
     %span{"data-quote-totals-target" => "totalTtc"}
       = number_to_currency(quote_item.total_ttc, unit: "€", separator: ",", delimiter: " ", format: "%n %u")
-  %td
+  %td.flex.gap-1
     %button.btn.btn-warning.btn-sm{type: "submit", form: form_id} ✓
+    = link_to cancel_edit_quote_quote_item_path(quote_item.quote, quote_item), class: "btn btn-outline btn-sm", data: { controller: "inline-edit", action: "click->inline-edit#fetch" } do
+      ✕

@@ -2,6 +2,46 @@ class QuoteItemsController < ApplicationController
   before_action :set_quote
   before_action :check_not_locked, only: %i[create update destroy]
 
+  def cancel_edit
+    @quote_item = @quote.quote_items.find(params.expect(:id))
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "quote_item_#{@quote_item.id}",
+          partial: "quote_items/item_row",
+          locals: { quote_item: @quote_item }
+        )
+      end
+      format.html { redirect_to edit_quote_path(@quote) }
+    end
+  end
+
+  def cancel_new
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "new-quote-item-row",
+          partial: "quote_items/new_item_row",
+          locals: { quote: @quote }
+        )
+      end
+      format.html { redirect_to edit_quote_path(@quote) }
+    end
+  end
+
+  def new
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(
+          "new-quote-item-row",
+          partial: "quote_items/new_item_form_row",
+          locals: { quote: @quote }
+        )
+      end
+      format.html { redirect_to edit_quote_path(@quote) }
+    end
+  end
+
   def create
     @quote_item = @quote.quote_items.build(quote_item_params)
 
@@ -15,7 +55,7 @@ class QuoteItemsController < ApplicationController
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
-            turbo_stream.append("quote-items-tbody", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
+            turbo_stream.before("new-quote-item-row", partial: "quote_items/item_row", locals: { quote_item: @quote_item }),
             turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote }),
             turbo_stream.replace("quote-#{@quote.id}-summary", partial: "quotes/summary", locals: { quote: @quote.reload })
           ]
@@ -25,7 +65,7 @@ class QuoteItemsController < ApplicationController
     else
       respond_to do |format|
         format.turbo_stream do
-          render turbo_stream: turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_row", locals: { quote: @quote, quote_item: @quote_item }), status: :unprocessable_entity
+          render turbo_stream: turbo_stream.replace("new-quote-item-row", partial: "quote_items/new_item_form_row", locals: { quote: @quote }), status: :unprocessable_entity
         end
         format.html { redirect_to edit_quote_path(@quote) }
       end

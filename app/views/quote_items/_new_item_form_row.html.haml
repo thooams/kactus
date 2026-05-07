@@ -1,0 +1,24 @@
+- form_id = "new_quote_item_form"
+%tr{id: "new-quote-item-row", "data-controller" => "quote-totals"}
+  %td
+    = form_with url: quote_quote_items_path(quote), id: form_id do |f|
+      = f.hidden_field :item_id
+      %input.input.input-sm.input-bordered.w-full{type: "text", placeholder: "Article", name: "item_name"}
+  %td
+    %input.input.input-sm.input-bordered.w-full{"data-quote-totals-target" => "quantity", "data-action" => "input->quote-totals#calculate", type: "number", step: "1", min: "1", name: "quote_item[quantity]", placeholder: "1", form: form_id}
+  %td
+    .relative
+      %span.absolute.left-2.text-sm €
+      %input.input.input-sm.input-bordered.pl-6.w-full{"data-quote-totals-target" => "unitPrice", "data-action" => "input->quote-totals#calculate", type: "number", step: "0.01", name: "quote_item[unit_price]", placeholder: "0.00", form: form_id}
+  %td
+    %select.select.select-sm.select-bordered.w-full{"data-quote-totals-target" => "vatRate", "data-action" => "change->quote-totals#calculate", name: "quote_item[vat_rate]", form: form_id}
+      - QuoteItem::VAT_RATES.each do |rate|
+        %option{value: rate}= "#{rate == rate.to_i ? rate.to_i : rate}%"
+  %td
+    %span.text-sm{"data-quote-totals-target" => "totalHt"} 0,00 €
+  %td
+    %span.text-sm{"data-quote-totals-target" => "totalTtc"} 0,00 €
+  %td.flex.gap-1
+    %button.btn.btn-warning.btn-sm{type: "submit", form: form_id} ✓
+    = link_to cancel_new_quote_quote_items_path(quote), class: "btn btn-ghost btn-sm", data: { controller: "inline-edit", action: "click->inline-edit#fetch" } do
+      ✕

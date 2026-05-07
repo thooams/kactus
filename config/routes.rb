@@ -5,7 +5,14 @@ Rails.application.routes.draw do
       get :edit_name
       get :name
     end
-    resources :quote_items, only: %i[create edit update destroy]
+    resources :quote_items, only: %i[new create edit update destroy] do
+      collection do
+        get :cancel_new
+      end
+      member do
+        get :cancel_edit
+      end
+    end
   end
   resources :items, only: %i[index create]
 
