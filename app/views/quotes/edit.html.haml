@@ -1,7 +1,7 @@
 = turbo_frame_tag "modal" do
   .modal.modal-open
-    .modal-box.w-11-12.max-w-5xl
-      .flex.items-center.justify-between.mb-4
+    .modal-box.w-11-12.max-w-5xl.flex.flex-col.p-0{"style" => "height: 85vh"}
+      .modal-header.flex.items-center.justify-between.flex-none.px-6.py-4.border-b.border-base-200
         %h2.text-xl.font-bold
           Devis ##{@quote.id}
           - if @quote.locked?
@@ -9,28 +9,27 @@
           - else
             %span.badge.badge-soft.badge-secondary.ml-2 En cours d'édition
         .flex.gap-2
-          - if @quote.locked?
-            = link_to "← Quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
-          - else
-            = link_to "← Enregistrer et quitter", quotes_path, class: "btn btn-ghost btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
+          = link_to "Fermer", quotes_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "modal", turbo_action: "replace" }
 
-      .overflow-x-auto.mb-4
-        %table.table.w-full
-          %thead
-            %tr.bg-purple-100
-              %th Article
-              %th Qté
-              %th PU HT
-              %th TVA
-              %th Total HT
-              %th Total TTC
-              %th Actions
-          %tbody#quote-items-tbody
-            = render partial: "quote_items/item_row", collection: @quote.quote_items, as: :quote_item
-            - unless @quote.locked?
-              = render partial: "quote_items/new_item_row", locals: { quote: @quote }
+      .flex-1.overflow-y-auto.px-6.py-4
+        .overflow-x-auto.mb-4
+          %table.table.w-full
+            %thead
+              %tr.bg-purple-100
+                %th Article
+                %th Qté
+                %th PU HT
+                %th TVA
+                %th Total HT
+                %th Total TTC
+                %th Actions
+            %tbody#quote-items-tbody
+              = render partial: "quote_items/item_row", collection: @quote.quote_items, as: :quote_item
+              - unless @quote.locked?
+                = render partial: "quote_items/new_item_row", locals: { quote: @quote }
 
-      = render partial: "quotes/summary", locals: { quote: @quote }
+        = render partial: "quotes/summary", locals: { quote: @quote }
 
       - unless @quote.locked?
-        = button_to "Valider le devis", lock_quote_path(@quote), method: :patch, class: "btn btn-warning btn-sm ml-auto w-80"
+        .flex-none.flex.justify-end.px-6.py-4.border-t.border-base-200
+          = button_to "Valider le devis", lock_quote_path(@quote), method: :patch, class: "btn btn-warning btn-sm ml-auto w-80"

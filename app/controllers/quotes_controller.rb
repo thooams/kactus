@@ -30,9 +30,7 @@ class QuotesController < ApplicationController
     end
   end
 
-  def edit
-    redirect_to quotes_path if @quote.locked?
-  end
+  def edit; end
 
   def update
     if @quote.update(quote_params)
@@ -78,7 +76,10 @@ class QuotesController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream do
-        render turbo_stream: turbo_stream.replace("quote_#{@quote.id}", partial: "quotes/quote_row", locals: { quote: @quote })
+        render turbo_stream: [
+          turbo_stream.replace("quote_#{@quote.id}", partial: "quotes/quote_row", locals: { quote: @quote }),
+          turbo_stream.replace("modal", "<turbo-frame id=\"modal\"></turbo-frame>")
+        ]
       end
       format.html { redirect_to quotes_path }
     end
