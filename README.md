@@ -108,12 +108,12 @@ rails new -c tailwind
 - Pundit for authorization policies
 - Authentication support
 - Caching could be introduced later with Solid Cache.
-- VAT can be created inline when adding a quote item.
+- VAT can be added inline when adding a quote item.
 - Role support
 - Quotes search
-- Quotes filter
+- Quotes filtering
 - OCR via quotes upload by the customer to create a quote
 - Quote contact with location, name, event date, ...
 - Download quote
 - Sending quote to customer via users list
-- Tags system for quotes
+- Tagging system for quotes
