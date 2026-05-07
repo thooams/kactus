@@ -1,0 +1,22 @@
+%p{style: "color: green"}= notice
+
+- content_for :title, "Quotes"
+
+%h1= t('interface.quotes')
+
+%table.table
+  %thead
+    %tr
+      %th= t('activerecord.attributes.quote.name')
+      %th
+      %th
+      %th
+  %tbody
+    - @quotes.each do |quote|
+      %tr
+        %td= quote.name
+        %td= link_to t('interface.show'), quote
+        %td= link_to t('interface.edit'), edit_quote_path(quote)
+        %td= link_to t('interface.destroy'), quote, method: :delete, data: { confirm: 'Are you sure?' }
+
+= link_to t('interface.new'), new_quote_path

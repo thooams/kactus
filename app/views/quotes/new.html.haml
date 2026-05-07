@@ -1,0 +1,10 @@
+- content_for :title, "New quote"
+
+%h1 New quote
+
+= render "form", quote: @quote
+
+%br
+
+%div
+  = link_to "Back to quotes", quotes_path
